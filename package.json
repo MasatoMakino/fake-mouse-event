@@ -13,7 +13,7 @@
   },
   "author": "MasatoMakino <unagiinu.g@gmail.com>",
   "license": "MIT",
-  "packageManager": "pnpm@10.33.0",
+  "packageManager": "pnpm@12.16.1",
   "devDependencies": {
     "@biomejs/biome": "2.6.3",
     "@types/node": "^26.6.5",
@@ -28,8 +28,7 @@
     "coverage": "vitest --run --coverage",
     "build": "tsc",
     "start:dev": "tsc -w",
-    "pre-commit": "biome format --write --no-errors-on-unmatched --files-ignore-unknown=true",
-    "pre-push": "biome ci . && vitest --run"
+    "pre-commit": "biome check --write --no-errors-on-unmatched --files-ignore-unknown=true"
   },
   "bugs": {
     "url": "https://github.com/MasatoMakino/fake-mouse-event/issues"

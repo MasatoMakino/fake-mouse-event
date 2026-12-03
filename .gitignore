@@ -41,9 +41,6 @@ build/Release
 node_modules/
 jspm_packages/
 
-# pnpm content-addressable store (created in project root when using bind-mounted DevContainers)
-.pnpm-store/
-
 # TypeScript v1 declaration files
 typings/
 
@@ -111,6 +108,9 @@ bin
 
 # Claude Code local settings
 .claude/settings.local.json
+
+# Claude Code worktrees (each has its own DevContainer)
+.claude/worktrees/
 
 # 1Password CLI directory scope config
 .op/
