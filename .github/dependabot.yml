@@ -24,3 +24,10 @@ updates:
           - "vite"
           - "vitest"
           - "@vitest/*"
+
+  - package-ecosystem: "docker"
+    directory: "/.devcontainer"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
