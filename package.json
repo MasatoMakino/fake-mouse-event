@@ -15,7 +15,7 @@
   "license": "MIT",
   "packageManager": "pnpm@12.16.1",
   "devDependencies": {
-    "@biomejs/biome": "2.6.3",
+    "@biomejs/biome": "2.6.9",
     "@types/node": "^26.6.5",
     "@vitest/coverage-istanbul": "^5.0.5",
     "jsdom": "^31.0.1",
