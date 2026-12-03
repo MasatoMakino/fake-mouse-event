@@ -2,7 +2,7 @@ import { describe, expect, test, vi } from "vitest";
 import { FakeMouseEvent, getMouseEvent } from "../src";
 
 describe("FakeMouseEvent", () => {
-  test("getMouseEvent", () => {
+  test("getMouseEvent sets the coordinates to 0 by default", () => {
     const e = getMouseEvent("click");
     expect(e).toBeTruthy();
     expect(e.x).toBe(0);
@@ -12,7 +12,7 @@ describe("FakeMouseEvent", () => {
     expect(() => new FakeMouseEvent("click")).not.toThrow();
   });
 
-  test("getMouseEvent with option", () => {
+  test("getMouseEvent sets the coordinates of the init dictionary", () => {
     const e = getMouseEvent("click", {
       x: 100,
       y: 100,
@@ -24,18 +24,7 @@ describe("FakeMouseEvent", () => {
     expect(e.offsetX).toBe(150);
   });
 
-  test("getMouseEvent as mouseevent", () => {
-    const e = getMouseEvent("click", {
-      x: 100,
-      y: 100,
-      offsetX: 150,
-      offsetY: 150,
-    });
-    const mv = e as MouseEvent;
-    expect(mv.x).toBe(100);
-  });
-
-  test("canvas callback", () => {
+  test("a listener on a canvas receives the dispatched FakeMouseEvent", () => {
     const eventArgs = {
       x: 100,
       y: 100,
@@ -47,18 +36,14 @@ describe("FakeMouseEvent", () => {
     const e = getMouseEvent("click", { ...eventArgs });
     const mockCallback = vi.fn((e) => e);
     const canvas = document.createElement("canvas");
-    canvas.width = 640;
-    canvas.height = 480;
     canvas.addEventListener("click", mockCallback);
 
     canvas.dispatchEvent(e);
     expect(mockCallback).toHaveBeenCalledTimes(1);
     expect(mockCallback).toHaveBeenLastCalledWith(e);
-    expect(mockCallback).toHaveLastReturnedWith(e);
-    mockCallback.mockClear();
   });
 
-  test("should be replicable", () => {
+  test("constructing from an existing event copies its coordinates", () => {
     const eventArgs = {
       x: 100,
       y: 105,
