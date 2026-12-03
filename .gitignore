@@ -114,3 +114,14 @@ bin
 
 # 1Password CLI directory scope config
 .op/
+
+# AI agent harness files
+**/.claude/**/*.local.*
+CLAUDE.local.md
+**/.devin/**/*.local.*
+AGENTS.local.md
+**/.qwen/**/*.local.*
+AGENTS.override.md
+.aider.chat.history.md
+.aider.input.history
+.aider.llm.history
