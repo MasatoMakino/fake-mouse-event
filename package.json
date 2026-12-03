@@ -28,6 +28,7 @@
     "coverage": "vitest --run --coverage",
     "build": "tsc",
     "start:dev": "tsc -w",
+    "lint": "biome check .",
     "pre-commit": "biome check --write --no-errors-on-unmatched --files-ignore-unknown=true"
   },
   "bugs": {
