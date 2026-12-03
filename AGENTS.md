@@ -10,7 +10,7 @@ Published as `@masatomakino/fake-mouse-event` on npm.
 
 ## Commands
 
-All package manager commands run inside DevContainer for supply chain protection:
+All package manager commands run inside DevContainer for supply chain protection. Each worktree has its own DevContainer. In a new worktree, run `devcontainer up --workspace-folder .` once before the other commands:
 
 ```bash
 devcontainer exec --workspace-folder . pnpm run build          # TypeScript compilation (src/ → bin/)
@@ -48,5 +48,5 @@ The classes extend `UIEvent` (not `MouseEvent`) because jsdom's `MouseEvent` con
 
 - Tested on Node 22.x, 24.x, and 26.x
 - Local development uses DevContainer for pnpm isolation (supply chain protection)
-- Git hooks run biome and tests via DevContainer
+- The pre-commit hook runs `biome check --write` on the staged files via DevContainer. CI runs the tests and the lint on each PR
 - NPM publishing uses Trusted Publisher (OIDC), triggered by GitHub Release
