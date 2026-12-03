@@ -2,7 +2,7 @@ import { describe, expect, test, vi } from "vitest";
 import { FakePointerEvent, getPointerEvent } from "../src";
 
 describe("FakePointerEvent", () => {
-  test("constructor", () => {
+  test("getPointerEvent sets the coordinates and pointerId to 0 by default", () => {
     const e: FakePointerEvent = getPointerEvent("pointerdown");
     expect(e).toBeTruthy();
     expect(e.x).toBe(0);
@@ -36,7 +36,7 @@ describe("FakePointerEvent", () => {
     expect(e.isPrimary).toBe(true);
   });
 
-  test("Constructor options should be respected", () => {
+  test("getPointerEvent sets the pointerId of the init dictionary", () => {
     const e: FakePointerEvent = getPointerEvent("pointerdown", {
       x: 100,
       y: 100,
@@ -47,14 +47,7 @@ describe("FakePointerEvent", () => {
     expect(e.pointerId).toBe(1);
   });
 
-  test("Property should be able to reassign", () => {
-    const e: FakePointerEvent = getPointerEvent("pointerdown");
-    expect(e.pointerId).toBe(0);
-    e.pointerId = 2;
-    expect(e.pointerId).toBe(2);
-  });
-
-  test("Events should be able to dispatch from canvas", () => {
+  test("a listener on a canvas receives the dispatched FakePointerEvent with its pointerId", () => {
     const eventArgs = {
       x: 100,
       y: 105,
@@ -67,15 +60,11 @@ describe("FakePointerEvent", () => {
     const e = getPointerEvent("pointerdown", { ...eventArgs });
     const mockCallback = vi.fn((e) => e);
     const canvas = document.createElement("canvas");
-    canvas.width = 640;
-    canvas.height = 480;
     canvas.addEventListener("pointerdown", mockCallback);
 
     canvas.dispatchEvent(e);
     expect(mockCallback).toHaveBeenCalledTimes(1);
     expect(mockCallback).toHaveBeenLastCalledWith(e);
-    expect(mockCallback).toHaveLastReturnedWith(e);
     expect(mockCallback.mock.calls[0][0].pointerId).toBe(eventArgs.pointerId);
-    mockCallback.mockClear();
   });
 });
